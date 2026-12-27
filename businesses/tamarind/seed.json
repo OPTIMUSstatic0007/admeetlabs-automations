@@ -1,0 +1,55 @@
+{
+ "bookings": [
+  {
+   "address": "sample-1",
+   "openDay": 0,
+   "time": "19:00",
+   "name": "Kabir S.",
+   "details": {
+    "guests": "4",
+    "occasion": "none"
+   },
+   "status": "confirmed"
+  },
+  {
+   "address": "sample-2",
+   "openDay": 0,
+   "time": "20:00",
+   "name": "Ritu A.",
+   "details": {
+    "guests": "2",
+    "occasion": "anniversary"
+   },
+   "status": "booked"
+  },
+  {
+   "address": "sample-3",
+   "openDay": 0,
+   "time": "20:00",
+   "name": "Mehta family",
+   "details": {
+    "guests": "8",
+    "occasion": "birthday"
+   },
+   "status": "confirmed"
+  }
+ ],
+ "orders": [
+  {
+   "address": "sample-4",
+   "name": "Tanvi L.",
+   "mode": "pickup",
+   "status": "new",
+   "items": [
+    {
+     "id": "biryani",
+     "qty": 2
+    },
+    {
+     "id": "kokum",
+     "qty": 2
+    }
+   ]
+  }
+ ]
+}

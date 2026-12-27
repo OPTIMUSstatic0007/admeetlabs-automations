@@ -1,0 +1,96 @@
+{
+ "title": "restaurant",
+ "about": "The server counts the seats. This canvas shows what happens next.",
+ "message": [
+  {
+   "when": "booked",
+   "label": "Booked",
+   "send": "Send the booking"
+  },
+  {
+   "when": "confirmed",
+   "label": "Coming",
+   "send": "Say see you soon"
+  },
+  {
+   "when": "late",
+   "label": "Running late",
+   "send": "Say how long the table is held"
+  },
+  {
+   "when": "cancelled",
+   "label": "Cancelled",
+   "send": "Confirm the cancellation",
+   "thenOthers": "Offer the table to the waiting list"
+  },
+  {
+   "when": "refilled",
+   "label": "Took a free table",
+   "send": "Send the new booking"
+  },
+  {
+   "when": "feedback",
+   "label": "Rated 4 or 5",
+   "send": "Say thank you"
+  },
+  {
+   "when": "unhappy",
+   "label": "Rated 1 to 3",
+   "send": "Ask what went wrong"
+  },
+  {
+   "when": "person",
+   "label": "Wants a person",
+   "send": "Say a person will reply"
+  }
+ ],
+ "due": [
+  {
+   "when": "reminder",
+   "label": "Reminder",
+   "send": "Ask: coming, late or cancel?"
+  },
+  {
+   "when": "offer_expiry",
+   "label": "Offer not answered",
+   "send": "Offer it to the next group"
+  },
+  {
+   "when": "feedback",
+   "label": "After the meal",
+   "send": "Ask for a rating"
+  }
+ ],
+ "staff": [
+  {
+   "when": "ordered",
+   "label": "Order from the menu page",
+   "send": "Say we have the order"
+  },
+  {
+   "when": "accept",
+   "label": "Accepted",
+   "send": "Send the final total"
+  },
+  {
+   "when": "decline",
+   "label": "Declined",
+   "send": "Say we cannot take it"
+  },
+  {
+   "when": "ready",
+   "label": "Ready",
+   "send": "Say it is ready"
+  },
+  {
+   "when": "out",
+   "label": "Out for delivery",
+   "send": "Say it is on its way"
+  },
+  {
+   "when": "done",
+   "label": "Complete",
+   "send": "Say enjoy your meal"
+  }
+ ]
+}

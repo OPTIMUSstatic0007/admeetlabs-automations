@@ -1,0 +1,227 @@
+{
+ "demo": true,
+ "tz": "Asia/Kolkata",
+ "name": "Tamarind Table (demo)",
+ "about": "Restaurant. Table bookings, direct food orders and feedback.", "kind": "restaurant",
+ "parts": [
+  "tables",
+  "orders"
+ ],
+ "slotMinutes": 60,
+ "capacity": 40,
+ "holdMinutes": 15,
+ "menu": [
+  "book",
+  "shop",
+  "person"
+ ],
+ "hours": {
+  "mon": [
+   [
+    "12:00",
+    "15:00"
+   ],
+   [
+    "19:00",
+    "23:00"
+   ]
+  ],
+  "tue": [
+   [
+    "12:00",
+    "15:00"
+   ],
+   [
+    "19:00",
+    "23:00"
+   ]
+  ],
+  "wed": [
+   [
+    "12:00",
+    "15:00"
+   ],
+   [
+    "19:00",
+    "23:00"
+   ]
+  ],
+  "thu": [
+   [
+    "12:00",
+    "15:00"
+   ],
+   [
+    "19:00",
+    "23:00"
+   ]
+  ],
+  "fri": [
+   [
+    "12:00",
+    "15:00"
+   ],
+   [
+    "19:00",
+    "23:00"
+   ]
+  ],
+  "sat": [
+   [
+    "12:00",
+    "15:00"
+   ],
+   [
+    "19:00",
+    "23:00"
+   ]
+  ],
+  "sun": [
+   [
+    "12:00",
+    "15:00"
+   ],
+   [
+    "19:00",
+    "23:00"
+   ]
+  ]
+ },
+ "steps": [
+  {
+   "id": "guests",
+   "type": "choice",
+   "options": [
+    "2",
+    "4",
+    "6",
+    "8",
+    "big"
+   ],
+   "toStaff": [
+    "big"
+   ]
+  },
+  {
+   "id": "day",
+   "type": "day"
+  },
+  {
+   "id": "slot",
+   "type": "slot"
+  },
+  {
+   "id": "occasion",
+   "type": "choice",
+   "options": [
+    "none",
+    "birthday",
+    "anniversary"
+   ]
+  },
+  {
+   "id": "name",
+   "type": "name"
+  },
+  {
+   "id": "consent",
+   "type": "consent"
+  }
+ ],
+ "timing": {
+  "reminderBeforeHours": 3,
+  "offerMinutes": 15,
+  "feedbackAfterMinutes": 60
+ },
+ "demoTiming": {
+  "reminderAfterSeconds": 60,
+  "offerSeconds": 60,
+  "feedbackAfterSeconds": 30
+ },
+ "reminderButtons": [
+  "confirm",
+  "late",
+  "cancel"
+ ],
+ "ratings": [
+  "5",
+  "4",
+  "3",
+  "2",
+  "1"
+ ],
+ "unhappy": [
+  "1",
+  "2",
+  "3"
+ ],
+ "askWhy": true,
+ "aftercare": [],
+ "reviewLink": "https://example.com/sample-review-page",
+ "orders": {
+  "shop": true
+ },
+ "licence": true,
+ "catalog": [
+  {
+   "id": "paneertikka",
+   "group": "starters",
+   "price": 280
+  },
+  {
+   "id": "kebab",
+   "group": "starters",
+   "price": 260
+  },
+  {
+   "id": "butterchicken",
+   "group": "mains",
+   "price": 380
+  },
+  {
+   "id": "dalmakhani",
+   "group": "mains",
+   "price": 290
+  },
+  {
+   "id": "biryani",
+   "group": "mains",
+   "price": 340
+  },
+  {
+   "id": "naan",
+   "group": "sides",
+   "price": 60
+  },
+  {
+   "id": "kokum",
+   "group": "sides",
+   "price": 90
+  },
+  {
+   "id": "gulab",
+   "group": "sides",
+   "price": 120
+  }
+ ],
+ "staffLinks": [
+  [
+   "/shop/tamarind",
+   "Menu page"
+  ],
+  [
+   "/savings/tamarind",
+   "Savings calculator"
+  ]
+ ],
+ "theme": {
+  "leaf": "#4A2B1A",
+  "red": "#A3341B",
+  "flame": "#C2611F",
+  "petal": "#F3DCC3",
+  "mist": "#F2ECE7"
+ },
+ "whatsapp": {
+  "templates": {}
+ }
+}
