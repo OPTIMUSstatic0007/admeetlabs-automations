@@ -1,0 +1,47 @@
+{
+ "en": {
+  "hello": "Hello, this is {biz}. This is a sample shop. We can't take medicine orders or prescriptions in this chat. Please call or visit the shop.\nType HELP any time to talk to a person, or STOP to stop messages.\n\nWhich language would you like?",
+  "ask.consent": "May we message you when your order is ready, and once a month to remind you to visit?",
+  "consent.visit": "Only orders",
+  "o.menu": "To order, please call or visit the shop. We'll message you here when it's ready.",
+  "o.accepted": "We're packing your order {n}.",
+  "o.again": "{name}, it's time for your monthly visit. Call us or drop in.",
+  "site.title": "Your neighbourhood chemist in Mumbai",
+  "site.sub": "A sample website by Admeet Labs. The business, names and prices are made up.",
+  "site.book": "Get order updates",
+  "site.how": "How it works",
+  "site.how1": "Order at the counter or by phone.",
+  "site.how2": "We message you when it's ready.",
+  "site.how3": "Collect it, or have it delivered."
+ },
+ "hi": {
+  "hello": "नमस्ते।",
+  "ask.consent": "क्या हम ऑर्डर तैयार होने पर, और महीने में एक बार दुकान आने की याद दिलाने के लिए, मैसेज भेज सकते हैं?",
+  "consent.visit": "सिर्फ़ ऑर्डर",
+  "o.menu": "ऑर्डर के लिए दुकान पर फ़ोन करें या आएँ। तैयार होने पर हम यहीं मैसेज करेंगे।",
+  "o.accepted": "हम आपका ऑर्डर {n} पैक कर रहे हैं।",
+  "o.again": "{name}, आपकी मासिक भेंट का समय हो गया है। फ़ोन करें या दुकान पर आएँ।",
+  "site.title": "मुंबई में आपकी पास की दवा दुकान",
+  "site.sub": "Admeet Labs की बनाई नमूना वेबसाइट। दुकान, नाम और दाम काल्पनिक हैं।",
+  "site.book": "ऑर्डर की जानकारी पाएँ",
+  "site.how": "यह कैसे काम करता है",
+  "site.how1": "काउंटर पर या फ़ोन से ऑर्डर दें।",
+  "site.how2": "तैयार होने पर हम मैसेज करते हैं।",
+  "site.how3": "आकर ले जाएँ या घर मँगाएँ।"
+ },
+ "mr": {
+  "hello": "नमस्कार.",
+  "ask.consent": "ऑर्डर तयार झाल्यावर, आणि महिन्यातून एकदा भेटीची आठवण करण्यासाठी, आम्ही मेसेज पाठवू का?",
+  "consent.visit": "फक्त ऑर्डर",
+  "o.menu": "ऑर्डरसाठी दुकानात फोन करा किंवा या. तयार झाल्यावर आम्ही इथे मेसेज करू.",
+  "o.accepted": "आम्ही तुमची ऑर्डर {n} पॅक करत आहोत.",
+  "o.again": "{name}, तुमच्या मासिक भेटीची वेळ झाली आहे. फोन करा किंवा दुकानात या.",
+  "site.title": "मुंबईतील तुमचे जवळचे मेडिकल",
+  "site.sub": "Admeet Labs ने बनवलेली नमुना वेबसाइट. व्यवसाय, नावे आणि किमती काल्पनिक आहेत.",
+  "site.book": "ऑर्डरची माहिती मिळवा",
+  "site.how": "हे कसे चालते",
+  "site.how1": "काउंटरवर किंवा फोनवर ऑर्डर द्या.",
+  "site.how2": "तयार झाल्यावर आम्ही मेसेज करतो.",
+  "site.how3": "येऊन घ्या किंवा घरी मागवा."
+ }
+}

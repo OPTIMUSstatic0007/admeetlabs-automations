@@ -1,0 +1,70 @@
+{
+ "demo": true,
+ "tz": "Asia/Kolkata",
+ "name": "Champa Medicals (demo)",
+ "about": "Medical store. Tells people when their order is ready.", "kind": "medical-store",
+ "parts": [
+  "orders"
+ ],
+ "chat": "orders",
+ "hours": {
+  "mon": [
+   [
+    "09:00",
+    "22:00"
+   ]
+  ],
+  "tue": [
+   [
+    "09:00",
+    "22:00"
+   ]
+  ],
+  "wed": [
+   [
+    "09:00",
+    "22:00"
+   ]
+  ],
+  "thu": [
+   [
+    "09:00",
+    "22:00"
+   ]
+  ],
+  "fri": [
+   [
+    "09:00",
+    "22:00"
+   ]
+  ],
+  "sat": [
+   [
+    "09:00",
+    "22:00"
+   ]
+  ],
+  "sun": [
+   [
+    "10:00",
+    "14:00"
+   ]
+  ]
+ },
+ "orders": {
+  "askName": true,
+  "againDays": 30,
+  "note": "Orders are taken at the counter or by phone. The chat carries only the order number, never a medicine name."
+ },
+ "flower": "champa",
+ "theme": {
+  "leaf": "#5A2A52",
+  "red": "#8F2F6B",
+  "flame": "#E3A41B",
+  "petal": "#F7E9C4",
+  "mist": "#F1EAF0"
+ },
+ "whatsapp": {
+  "templates": {}
+ }
+}
