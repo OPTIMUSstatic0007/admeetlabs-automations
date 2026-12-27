@@ -4,6 +4,7 @@ WhatsApp-style automations for local businesses in Mumbai, built as demos you ca
 
 | Business | What it does | Canvas |
 |---|---|---|
+| [Dentist](businesses/gulmohar) | Books visits, reminds patients, and offers a cancelled time to the waiting list | [picture](n8n/pictures/gulmohar.svg) |
 
 
 ## Start it
