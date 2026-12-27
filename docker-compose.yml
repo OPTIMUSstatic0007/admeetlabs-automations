@@ -1,0 +1,46 @@
+name: admeet-demo
+services:
+  db:
+    image: postgres:17-alpine
+    environment: { POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?run node scripts/setup-env.mjs}", POSTGRES_DB: demo }
+    ports: ["127.0.0.1:5433:5432"]
+    volumes: ["db:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U postgres -d demo"], interval: 5s, timeout: 3s, retries: 20 }
+    mem_limit: 256m
+    restart: unless-stopped
+  server:
+    build: { context: ., dockerfile: server/Dockerfile }
+    environment:
+      DATABASE_URL: "postgres://postgres:${POSTGRES_PASSWORD}@db:5432/demo"
+      HOST: 0.0.0.0
+      N8N_URL: http://n8n:5678
+      INTERNAL_KEY: "${INTERNAL_KEY}"
+      SESSION_SECRET: "${SESSION_SECRET}"
+      STAFF_PASSWORD: "${STAFF_PASSWORD}"
+      TELEGRAM_BOT_TOKEN: "${TELEGRAM_BOT_TOKEN:-}"
+      WHATSAPP_NUMBER: "${WHATSAPP_NUMBER:-}"
+    ports: ["127.0.0.1:4500:4500"]
+    depends_on: { db: { condition: service_healthy } }
+    healthcheck: { test: ["CMD", "wget", "-qO-", "http://127.0.0.1:4500/health"], interval: 5s, timeout: 3s, retries: 20 }
+    mem_limit: 256m
+    restart: unless-stopped
+  n8n:
+    image: n8nio/n8n:3.7.6
+    entrypoint: ["sh", "/flows/start.sh"]
+    environment:
+      N8N_ENCRYPTION_KEY: "${N8N_ENCRYPTION_KEY}"
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      GENERIC_TIMEZONE: Asia/Kolkata
+      TZ: Asia/Kolkata
+      EXECUTIONS_DATA_PRUNE: "true"
+      EXECUTIONS_DATA_MAX_AGE: "24"
+      INTERNAL_KEY: "${INTERNAL_KEY}"
+      TELEGRAM_BOT_TOKEN: "${TELEGRAM_BOT_TOKEN:-}"
+      TELEGRAM_CHAT_ID: "${TELEGRAM_CHAT_ID:-}"
+    ports: ["127.0.0.1:5678:5678"]
+    volumes: ["n8n:/home/node/.n8n", "./n8n:/flows:ro"]
+    depends_on: { server: { condition: service_healthy } }
+    mem_limit: 900m
+    restart: unless-stopped
+volumes: { db: {}, n8n: {} }
