@@ -1,0 +1,1242 @@
+{
+ "id": "kairi",
+ "name": "Kairi Stores: shop",
+ "active": false,
+ "nodes": [
+  {
+   "id": "kairi-note-0",
+   "name": "Note 0",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    -60,
+    0
+   ],
+   "parameters": {
+    "content": "## 1. A customer sends a message\nThe server keeps the prices. This canvas shows what happens next.",
+    "color": 4,
+    "width": 1500,
+    "height": 510
+   }
+  },
+  {
+   "id": "kairi-1",
+   "name": "Message arrives",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    250
+   ],
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "kairi-message",
+    "responseMode": "responseNode",
+    "options": {}
+   },
+   "webhookId": "admeet-kairi-message"
+  },
+  {
+   "id": "kairi-2",
+   "name": "Work out the reply",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    220,
+    250
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "http://server:4500/internal/handle",
+    "options": {
+     "timeout": 15000
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-internal-key",
+       "value": "={{ $env.INTERNAL_KEY }}"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { messageId: $json.body.messageId } }}"
+   }
+  },
+  {
+   "id": "kairi-3",
+   "name": "What happened?",
+   "type": "n8n-nodes-base.switch",
+   "typeVersion": 3.2,
+   "position": [
+    440,
+    250
+   ],
+   "parameters": {
+    "rules": {
+     "values": [
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": true,
+         "leftValue": "",
+         "typeValidation": "loose",
+         "version": 2
+        },
+        "combinator": "and",
+        "conditions": [
+         {
+          "id": "c0",
+          "leftValue": "={{ $json.outcome }}",
+          "rightValue": "booked",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          }
+         }
+        ]
+       },
+       "renameOutput": true,
+       "outputKey": "Same as last time"
+      },
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": true,
+         "leftValue": "",
+         "typeValidation": "loose",
+         "version": 2
+        },
+        "combinator": "and",
+        "conditions": [
+         {
+          "id": "c0",
+          "leftValue": "={{ $json.outcome }}",
+          "rightValue": "person",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          }
+         }
+        ]
+       },
+       "renameOutput": true,
+       "outputKey": "Wants a person"
+      }
+     ]
+    },
+    "options": {
+     "fallbackOutput": "extra",
+     "renameFallbackOutput": "Anything else"
+    }
+   }
+  },
+  {
+   "id": "kairi-4",
+   "name": "Confirm the repeat order",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    800,
+    120
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "http://server:4500/internal/deliver",
+    "options": {
+     "timeout": 15000
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-internal-key",
+       "value": "={{ $env.INTERNAL_KEY }}"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { messageId: $json.messageId, text: $json.text } }}"
+   }
+  },
+  {
+   "id": "kairi-5",
+   "name": "Say a person will reply",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    800,
+    250
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "http://server:4500/internal/deliver",
+    "options": {
+     "timeout": 15000
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-internal-key",
+       "value": "={{ $env.INTERNAL_KEY }}"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { messageId: $json.messageId, text: $json.text } }}"
+   }
+  },
+  {
+   "id": "kairi-6",
+   "name": "Send the next question",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    800,
+    380
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "http://server:4500/internal/deliver",
+    "options": {
+     "timeout": 15000
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-internal-key",
+       "value": "={{ $env.INTERNAL_KEY }}"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { messageId: $json.messageId, text: $json.text } }}"
+   }
+  },
+  {
+   "id": "kairi-note-7",
+   "name": "Note 7",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    -60,
+    560
+   ],
+   "parameters": {
+    "content": "## 2. Something is due\nThe server says when. Each kind of message has its own path.",
+    "color": 5,
+    "width": 1500,
+    "height": 250
+   }
+  },
+  {
+   "id": "kairi-8",
+   "name": "It is time",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    680
+   ],
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "kairi-due",
+    "responseMode": "responseNode",
+    "options": {}
+   },
+   "webhookId": "admeet-kairi-due"
+  },
+  {
+   "id": "kairi-9",
+   "name": "What is due?",
+   "type": "n8n-nodes-base.switch",
+   "typeVersion": 3.2,
+   "position": [
+    440,
+    680
+   ],
+   "parameters": {
+    "rules": {
+     "values": [
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": true,
+         "leftValue": "",
+         "typeValidation": "loose",
+         "version": 2
+        },
+        "combinator": "and",
+        "conditions": [
+         {
+          "id": "c0",
+          "leftValue": "={{ $json.body.kind }}",
+          "rightValue": "again",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          }
+         }
+        ]
+       },
+       "renameOutput": true,
+       "outputKey": "A month later"
+      }
+     ]
+    },
+    "options": {
+     "fallbackOutput": "extra",
+     "renameFallbackOutput": "Other"
+    }
+   }
+  },
+  {
+   "id": "kairi-10",
+   "name": "Ask: same as last time?",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    800,
+    680
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "http://server:4500/internal/jobs/run",
+    "options": {
+     "timeout": 15000
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-internal-key",
+       "value": "={{ $env.INTERNAL_KEY }}"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { biz: 'kairi', kind: 'again' } }}"
+   }
+  },
+  {
+   "id": "kairi-note-11",
+   "name": "Note 11",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    -60,
+    860
+   ],
+   "parameters": {
+    "content": "## 3. Staff press a button\nWhat the staff page sends to customers.",
+    "color": 6,
+    "width": 1500,
+    "height": 1030
+   }
+  },
+  {
+   "id": "kairi-12",
+   "name": "Staff press a button",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    1370
+   ],
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "kairi-staff",
+    "responseMode": "responseNode",
+    "options": {}
+   },
+   "webhookId": "admeet-kairi-staff"
+  },
+  {
+   "id": "kairi-13",
+   "name": "Which button?",
+   "type": "n8n-nodes-base.switch",
+   "typeVersion": 3.2,
+   "position": [
+    440,
+    1370
+   ],
+   "parameters": {
+    "rules": {
+     "values": [
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": true,
+         "leftValue": "",
+         "typeValidation": "loose",
+         "version": 2
+        },
+        "combinator": "and",
+        "conditions": [
+         {
+          "id": "c0",
+          "leftValue": "={{ $json.body.action }}",
+          "rightValue": "ordered",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          }
+         }
+        ]
+       },
+       "renameOutput": true,
+       "outputKey": "Order from the web page"
+      },
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": true,
+         "leftValue": "",
+         "typeValidation": "loose",
+         "version": 2
+        },
+        "combinator": "and",
+        "conditions": [
+         {
+          "id": "c0",
+          "leftValue": "={{ $json.body.action }}",
+          "rightValue": "accept",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          }
+         }
+        ]
+       },
+       "renameOutput": true,
+       "outputKey": "Accepted"
+      },
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": true,
+         "leftValue": "",
+         "typeValidation": "loose",
+         "version": 2
+        },
+        "combinator": "and",
+        "conditions": [
+         {
+          "id": "c0",
+          "leftValue": "={{ $json.body.action }}",
+          "rightValue": "decline",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          }
+         }
+        ]
+       },
+       "renameOutput": true,
+       "outputKey": "Declined"
+      },
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": true,
+         "leftValue": "",
+         "typeValidation": "loose",
+         "version": 2
+        },
+        "combinator": "and",
+        "conditions": [
+         {
+          "id": "c0",
+          "leftValue": "={{ $json.body.action }}",
+          "rightValue": "ready",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          }
+         }
+        ]
+       },
+       "renameOutput": true,
+       "outputKey": "Packed"
+      },
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": true,
+         "leftValue": "",
+         "typeValidation": "loose",
+         "version": 2
+        },
+        "combinator": "and",
+        "conditions": [
+         {
+          "id": "c0",
+          "leftValue": "={{ $json.body.action }}",
+          "rightValue": "out",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          }
+         }
+        ]
+       },
+       "renameOutput": true,
+       "outputKey": "Out for delivery"
+      },
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": true,
+         "leftValue": "",
+         "typeValidation": "loose",
+         "version": 2
+        },
+        "combinator": "and",
+        "conditions": [
+         {
+          "id": "c0",
+          "leftValue": "={{ $json.body.action }}",
+          "rightValue": "done",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          }
+         }
+        ]
+       },
+       "renameOutput": true,
+       "outputKey": "Complete"
+      },
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": true,
+         "leftValue": "",
+         "typeValidation": "loose",
+         "version": 2
+        },
+        "combinator": "and",
+        "conditions": [
+         {
+          "id": "c0",
+          "leftValue": "={{ $json.body.action }}",
+          "rightValue": "due",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          }
+         }
+        ]
+       },
+       "renameOutput": true,
+       "outputKey": "Money due"
+      }
+     ]
+    },
+    "options": {
+     "fallbackOutput": "extra",
+     "renameFallbackOutput": "Other"
+    }
+   }
+  },
+  {
+   "id": "kairi-14",
+   "name": "Say we have the order",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    800,
+    980
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "http://server:4500/internal/deliver",
+    "options": {
+     "timeout": 15000
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-internal-key",
+       "value": "={{ $env.INTERNAL_KEY }}"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { ids: $('Staff press a button').item.json.body.ids } }}"
+   }
+  },
+  {
+   "id": "kairi-15",
+   "name": "Send the final total",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    800,
+    1110
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "http://server:4500/internal/deliver",
+    "options": {
+     "timeout": 15000
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-internal-key",
+       "value": "={{ $env.INTERNAL_KEY }}"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { ids: $('Staff press a button').item.json.body.ids } }}"
+   }
+  },
+  {
+   "id": "kairi-16",
+   "name": "Say we cannot take it",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    800,
+    1240
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "http://server:4500/internal/deliver",
+    "options": {
+     "timeout": 15000
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-internal-key",
+       "value": "={{ $env.INTERNAL_KEY }}"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { ids: $('Staff press a button').item.json.body.ids } }}"
+   }
+  },
+  {
+   "id": "kairi-17",
+   "name": "Say it is ready",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    800,
+    1370
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "http://server:4500/internal/deliver",
+    "options": {
+     "timeout": 15000
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-internal-key",
+       "value": "={{ $env.INTERNAL_KEY }}"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { ids: $('Staff press a button').item.json.body.ids } }}"
+   }
+  },
+  {
+   "id": "kairi-18",
+   "name": "Say it is on its way",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    800,
+    1500
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "http://server:4500/internal/deliver",
+    "options": {
+     "timeout": 15000
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-internal-key",
+       "value": "={{ $env.INTERNAL_KEY }}"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { ids: $('Staff press a button').item.json.body.ids } }}"
+   }
+  },
+  {
+   "id": "kairi-19",
+   "name": "Say thank you",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    800,
+    1630
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "http://server:4500/internal/deliver",
+    "options": {
+     "timeout": 15000
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-internal-key",
+       "value": "={{ $env.INTERNAL_KEY }}"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { ids: $('Staff press a button').item.json.body.ids } }}"
+   }
+  },
+  {
+   "id": "kairi-20",
+   "name": "Send the payment reminder",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    800,
+    1760
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "http://server:4500/internal/deliver",
+    "options": {
+     "timeout": 15000
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-internal-key",
+       "value": "={{ $env.INTERNAL_KEY }}"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { ids: $('Staff press a button').item.json.body.ids } }}"
+   }
+  },
+  {
+   "id": "kairi-note-21",
+   "name": "Note 21",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    -60,
+    1940
+   ],
+   "parameters": {
+    "content": "## 4. Tell the owner\nNew alerts as they happen, and a summary every morning. Goes to Telegram once a bot is set up in .env.",
+    "color": 3,
+    "width": 1500,
+    "height": 380
+   }
+  },
+  {
+   "id": "kairi-22",
+   "name": "Something needs the owner",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    1060,
+    2060
+   ],
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "kairi-alert",
+    "responseMode": "onReceived",
+    "options": {}
+   },
+   "webhookId": "admeet-kairi-alert"
+  },
+  {
+   "id": "kairi-23",
+   "name": "Every day at 9 AM",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    800,
+    2190
+   ],
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "field": "cronExpression",
+       "expression": "0 9 * * *"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "kairi-24",
+   "name": "Write today's summary",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1060,
+    2190
+   ],
+   "parameters": {
+    "method": "GET",
+    "url": "http://server:4500/internal/summary/kairi",
+    "options": {
+     "timeout": 15000
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-internal-key",
+       "value": "={{ $env.INTERNAL_KEY }}"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "kairi-note-25",
+   "name": "Note 25",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    1500,
+    965
+   ],
+   "parameters": {
+    "content": "## All paths meet here\nThe server hears the work is done. If the owner should know, it goes to Telegram.",
+    "color": 7,
+    "width": 860,
+    "height": 270
+   }
+  },
+  {
+   "id": "kairi-26",
+   "name": "Tell the server it is done",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    1580,
+    1085
+   ],
+   "parameters": {
+    "respondWith": "firstIncomingItem",
+    "options": {}
+   }
+  },
+  {
+   "id": "kairi-27",
+   "name": "Should the owner know?",
+   "type": "n8n-nodes-base.filter",
+   "typeVersion": 2.2,
+   "position": [
+    1840,
+    1085
+   ],
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose",
+      "version": 2
+     },
+     "combinator": "and",
+     "conditions": [
+      {
+       "id": "c0",
+       "leftValue": "={{ $json.text || ($json.body && $json.body.text) || '' }}",
+       "rightValue": "",
+       "operator": {
+        "type": "string",
+        "operation": "notEmpty",
+        "singleValue": true
+       }
+      },
+      {
+       "id": "c1",
+       "leftValue": "={{ $env.TELEGRAM_BOT_TOKEN }}",
+       "rightValue": "",
+       "operator": {
+        "type": "string",
+        "operation": "notEmpty",
+        "singleValue": true
+       }
+      }
+     ]
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "kairi-28",
+   "name": "Send to Telegram",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    2100,
+    1085
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "=https://api.telegram.org/bot{{ $env.TELEGRAM_BOT_TOKEN }}/sendMessage",
+    "options": {
+     "timeout": 15000
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { chat_id: $env.TELEGRAM_CHAT_ID, text: $json.text || ($json.body && $json.body.text) || '' } }}"
+   }
+  }
+ ],
+ "connections": {
+  "Message arrives": {
+   "main": [
+    [
+     {
+      "node": "Work out the reply",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Work out the reply": {
+   "main": [
+    [
+     {
+      "node": "What happened?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "What happened?": {
+   "main": [
+    [
+     {
+      "node": "Confirm the repeat order",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Say a person will reply",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Send the next question",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "It is time": {
+   "main": [
+    [
+     {
+      "node": "What is due?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "What is due?": {
+   "main": [
+    [
+     {
+      "node": "Ask: same as last time?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Staff press a button": {
+   "main": [
+    [
+     {
+      "node": "Which button?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Which button?": {
+   "main": [
+    [
+     {
+      "node": "Say we have the order",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Send the final total",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Say we cannot take it",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Say it is ready",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Say it is on its way",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Say thank you",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Send the payment reminder",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Every day at 9 AM": {
+   "main": [
+    [
+     {
+      "node": "Write today's summary",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Confirm the repeat order": {
+   "main": [
+    [
+     {
+      "node": "Tell the server it is done",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Say a person will reply": {
+   "main": [
+    [
+     {
+      "node": "Tell the server it is done",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Send the next question": {
+   "main": [
+    [
+     {
+      "node": "Tell the server it is done",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Ask: same as last time?": {
+   "main": [
+    [
+     {
+      "node": "Tell the server it is done",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Say we have the order": {
+   "main": [
+    [
+     {
+      "node": "Tell the server it is done",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Send the final total": {
+   "main": [
+    [
+     {
+      "node": "Tell the server it is done",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Say we cannot take it": {
+   "main": [
+    [
+     {
+      "node": "Tell the server it is done",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Say it is ready": {
+   "main": [
+    [
+     {
+      "node": "Tell the server it is done",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Say it is on its way": {
+   "main": [
+    [
+     {
+      "node": "Tell the server it is done",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Say thank you": {
+   "main": [
+    [
+     {
+      "node": "Tell the server it is done",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Send the payment reminder": {
+   "main": [
+    [
+     {
+      "node": "Tell the server it is done",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Tell the server it is done": {
+   "main": [
+    [
+     {
+      "node": "Should the owner know?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Something needs the owner": {
+   "main": [
+    [
+     {
+      "node": "Should the owner know?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Write today's summary": {
+   "main": [
+    [
+     {
+      "node": "Should the owner know?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Should the owner know?": {
+   "main": [
+    [
+     {
+      "node": "Send to Telegram",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1",
+  "timezone": "Asia/Kolkata"
+ }
+}
