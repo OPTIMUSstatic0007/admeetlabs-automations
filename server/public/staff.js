@@ -1,0 +1,20 @@
+import { live } from './live.js'
+const { biz, care } = document.body.dataset; const $ = id => document.getElementById(id); const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n }
+let day = null; let before = new Map()
+const post = async (what, body = {}) => { const r = await fetch(`/staff/${biz}/${what}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }); if (r.status === 401) location.reload(); return r.json() }
+const say = text => { $('flow').textContent = text }; let notice = ''; let clear; const tell = text => { notice = text; say(text); clearTimeout(clear); clear = setTimeout(() => { notice = ''; load() }, 6000) }
+function action (s) { const td = el('td', 'act')
+  if (['Booked', 'Confirmed', 'Refilled'].includes(s.status)) { const pick = el('select'); pick.setAttribute('aria-label', 'After-care message for ' + s.name); pick.append(new Option('No message', '')); for (const [k, n] of JSON.parse(care)) pick.append(new Option(n, k)); const b = el('button', '', 'Visit done'); pick.dataset.id = s.id; b.onclick = async () => { b.disabled = true; const r = await post('visit', { bookingId: s.id, aftercare: pick.value }); tell(!r.ok ? 'That did not work. Please try again.' : r.sent ? 'Visit done. After-care message sent.' : r.why === 'no_consent' ? 'Visit done. Message not sent: no consent.' : r.why ? 'Visit done. Message not sent.' : 'Visit done.'); load() }; td.append(pick, b) }
+  if (s.status === 'Visit done') { if (s.feedback) td.append(el('span', '', 'Feedback: ' + s.feedback)); const b = el('button', 'quiet', 'Send check-up message'); b.onclick = async () => { const r = await post('recall', { bookingId: s.id }); b.disabled = true; b.textContent = r.ok ? 'Sent' : 'Not sent: no consent' }; td.append(b) }
+  return td }
+async function load () { const r = await fetch(`/staff/${biz}/day${day ? '?d=' + day : ''}`); if (r.status === 401) return location.reload(); const d = await r.json()
+  $('title').textContent = d.title; say(notice || { away: 'n8n offline, backup running', on: 'n8n running', off: 'Light mode' }[d.n8n] || '')
+  $('days').replaceChildren(...d.days.map(x => { const b = el('button', '', x.title); if (x.day === d.day) b.setAttribute('aria-current', 'date'); b.onclick = () => { day = x.day; before = new Map(); load() }; return b }))
+  const picked = new Map([...document.querySelectorAll('#slots select')].map(x => [x.dataset.id, x.value])); const focus = document.activeElement?.dataset?.id // keep what staff were choosing
+  const now = new Map(); $('slots').replaceChildren(...d.slots.map(s => { const tr = el('tr', 's-' + s.status.toLowerCase().replace(' ', '-')); const sig = s.status + s.name; now.set(s.time, sig); if (before.size && before.get(s.time) !== sig) tr.classList.add('new')
+    const who = el('td'); who.append(el('b', '', s.name)); if (s.about) who.append(el('small', '', s.about)); const st = el('td'); st.append(el('span', 'status', s.status)); tr.append(el('td', 'time', s.time), who, st, action(s)); return tr })); before = now
+  for (const x of document.querySelectorAll('#slots select')) { if (picked.has(x.dataset.id)) x.value = picked.get(x.dataset.id); if (x.dataset.id === focus) x.focus() }
+  $('alerts').replaceChildren(...(d.alerts.length ? d.alerts.map(a => { const li = el('li', 'a-' + a.type); li.append(el('time', '', a.at), el('span', '', a.text)); return li }) : [el('li', 'none', 'Bookings, cancellations and requests show here.')]))
+  $('waiting').replaceChildren(...(d.waiting.length ? d.waiting.map(w => el('li', '', w.name + (w.status === 'offered' ? ', offered a slot now' : ''))) : [el('li', 'none', 'Nobody is waiting.')])) }
+$('reset')?.addEventListener('click', async e => { e.target.disabled = true; if (!(await post('reset')).ok) tell('Reset did not work. Please try again.'); day = null; before = new Map(); await load(); e.target.disabled = false })
+load(); let timer; live('/events/staff/' + biz, { message: () => { clearTimeout(timer); timer = setTimeout(load, 120) }, open: load, lost: () => say('Reconnecting') })

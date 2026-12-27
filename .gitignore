@@ -1,0 +1,8 @@
+node_modules/
+.env
+.superpowers/
+marketing/.lib/
+marketing/_*.html
+__pycache__/
+*.log
+.pgdata/

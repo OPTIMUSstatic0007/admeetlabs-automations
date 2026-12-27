@@ -1,0 +1,1 @@
+{"name":"admeet-demo-server","private":true,"type":"module","engines":{"node":">=24"},"scripts":{"start":"node src/index.js","test":"node test/run.js"},"dependencies":{"@fastify/cookie":"^11.1.6","@fastify/formbody":"^9.0.2","@fastify/static":"^11.0.0","fastify":"^5.12.10","pg":"^8.23.1"},"devDependencies":{"embedded-postgres":"^17.12.0-beta.19"}}
