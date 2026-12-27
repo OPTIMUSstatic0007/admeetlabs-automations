@@ -1,0 +1,48 @@
+{
+ "orders": [
+  {
+   "address": "sample-1",
+   "name": "Deepa M.",
+   "mode": "delivery",
+   "status": "accepted",
+   "items": [
+    {
+     "id": "rice",
+     "qty": 1
+    },
+    {
+     "id": "dal",
+     "qty": 2
+    }
+   ]
+  },
+  {
+   "address": "sample-2",
+   "name": "Harish B.",
+   "mode": "pickup",
+   "status": "new",
+   "items": [
+    {
+     "id": "tea",
+     "qty": 1
+    },
+    {
+     "id": "sugar",
+     "qty": 2
+    }
+   ]
+  }
+ ],
+ "dues": [
+  {
+   "address": "sample-3",
+   "name": "Rekha J.",
+   "amount": 1450
+  },
+  {
+   "address": "sample-4",
+   "name": "Salim K.",
+   "amount": 620
+  }
+ ]
+}
