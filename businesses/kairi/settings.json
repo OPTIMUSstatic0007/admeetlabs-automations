@@ -1,0 +1,119 @@
+{
+ "demo": true,
+ "tz": "Asia/Kolkata",
+ "name": "Kairi Stores (demo)",
+ "about": "Shop. Orders from a web page, and the same again next month.", "kind": "retail",
+ "parts": [
+  "orders"
+ ],
+ "chat": "orders",
+ "hours": {
+  "mon": [
+   [
+    "08:00",
+    "21:30"
+   ]
+  ],
+  "tue": [
+   [
+    "08:00",
+    "21:30"
+   ]
+  ],
+  "wed": [
+   [
+    "08:00",
+    "21:30"
+   ]
+  ],
+  "thu": [
+   [
+    "08:00",
+    "21:30"
+   ]
+  ],
+  "fri": [
+   [
+    "08:00",
+    "21:30"
+   ]
+  ],
+  "sat": [
+   [
+    "08:00",
+    "21:30"
+   ]
+  ],
+  "sun": [
+   [
+    "08:00",
+    "14:00"
+   ]
+  ]
+ },
+ "orders": {
+  "shop": true,
+  "repeat": true,
+  "dues": true,
+  "againDays": 30,
+  "readyLabel": "Packed"
+ },
+ "catalog": [
+  {
+   "id": "rice",
+   "group": "grains",
+   "price": 620
+  },
+  {
+   "id": "atta",
+   "group": "grains",
+   "price": 290
+  },
+  {
+   "id": "dal",
+   "group": "grains",
+   "price": 165
+  },
+  {
+   "id": "oil",
+   "group": "kitchen",
+   "price": 180
+  },
+  {
+   "id": "tea",
+   "group": "kitchen",
+   "price": 145
+  },
+  {
+   "id": "sugar",
+   "group": "kitchen",
+   "price": 48
+  },
+  {
+   "id": "almonds",
+   "group": "snacks",
+   "price": 480
+  },
+  {
+   "id": "biscuits",
+   "group": "snacks",
+   "price": 40
+  }
+ ],
+ "staffLinks": [
+  [
+   "/shop/kairi",
+   "Shop page"
+  ]
+ ],
+ "theme": {
+  "leaf": "#2C5A1E",
+  "red": "#8A5A00",
+  "flame": "#E9B21C",
+  "petal": "#EDF3C8",
+  "mist": "#EEF3E6"
+ },
+ "whatsapp": {
+  "templates": {}
+ }
+}
