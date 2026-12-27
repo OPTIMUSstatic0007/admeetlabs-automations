@@ -1,0 +1,1779 @@
+{
+ "id": "tamarind",
+ "name": "Tamarind Table: restaurant",
+ "active": false,
+ "nodes": [
+  {
+   "id": "tamarind-note-0",
+   "name": "Note 0",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    -60,
+    0
+   ],
+   "parameters": {
+    "content": "## 1. A customer sends a message\nThe server counts the seats. This canvas shows what happens next.",
+    "color": 4,
+    "width": 1500,
+    "height": 1290
+   }
+  },
+  {
+   "id": "tamarind-1",
+   "name": "Message arrives",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    640
+   ],
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "tamarind-message",
+    "responseMode": "responseNode",
+    "options": {}
+   },
+   "webhookId": "admeet-tamarind-message"
+  },
+  {
+   "id": "tamarind-2",
+   "name": "Work out the reply",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    220,
+    640
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "http://server:4500/internal/handle",
+    "options": {
+     "timeout": 15000
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-internal-key",
+       "value": "={{ $env.INTERNAL_KEY }}"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { messageId: $json.body.messageId } }}"
+   }
+  },
+  {
+   "id": "tamarind-3",
+   "name": "What happened?",
+   "type": "n8n-nodes-base.switch",
+   "typeVersion": 3.2,
+   "position": [
+    440,
+    640
+   ],
+   "parameters": {
+    "rules": {
+     "values": [
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": true,
+         "leftValue": "",
+         "typeValidation": "loose",
+         "version": 2
+        },
+        "combinator": "and",
+        "conditions": [
+         {
+          "id": "c0",
+          "leftValue": "={{ $json.outcome }}",
+          "rightValue": "booked",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          }
+         }
+        ]
+       },
+       "renameOutput": true,
+       "outputKey": "Booked"
+      },
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": true,
+         "leftValue": "",
+         "typeValidation": "loose",
+         "version": 2
+        },
+        "combinator": "and",
+        "conditions": [
+         {
+          "id": "c0",
+          "leftValue": "={{ $json.outcome }}",
+          "rightValue": "confirmed",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          }
+         }
+        ]
+       },
+       "renameOutput": true,
+       "outputKey": "Coming"
+      },
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": true,
+         "leftValue": "",
+         "typeValidation": "loose",
+         "version": 2
+        },
+        "combinator": "and",
+        "conditions": [
+         {
+          "id": "c0",
+          "leftValue": "={{ $json.outcome }}",
+          "rightValue": "late",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          }
+         }
+        ]
+       },
+       "renameOutput": true,
+       "outputKey": "Running late"
+      },
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": true,
+         "leftValue": "",
+         "typeValidation": "loose",
+         "version": 2
+        },
+        "combinator": "and",
+        "conditions": [
+         {
+          "id": "c0",
+          "leftValue": "={{ $json.outcome }}",
+          "rightValue": "cancelled",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          }
+         }
+        ]
+       },
+       "renameOutput": true,
+       "outputKey": "Cancelled"
+      },
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": true,
+         "leftValue": "",
+         "typeValidation": "loose",
+         "version": 2
+        },
+        "combinator": "and",
+        "conditions": [
+         {
+          "id": "c0",
+          "leftValue": "={{ $json.outcome }}",
+          "rightValue": "refilled",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          }
+         }
+        ]
+       },
+       "renameOutput": true,
+       "outputKey": "Took a free table"
+      },
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": true,
+         "leftValue": "",
+         "typeValidation": "loose",
+         "version": 2
+        },
+        "combinator": "and",
+        "conditions": [
+         {
+          "id": "c0",
+          "leftValue": "={{ $json.outcome }}",
+          "rightValue": "feedback",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          }
+         }
+        ]
+       },
+       "renameOutput": true,
+       "outputKey": "Rated 4 or 5"
+      },
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": true,
+         "leftValue": "",
+         "typeValidation": "loose",
+         "version": 2
+        },
+        "combinator": "and",
+        "conditions": [
+         {
+          "id": "c0",
+          "leftValue": "={{ $json.outcome }}",
+          "rightValue": "unhappy",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          }
+         }
+        ]
+       },
+       "renameOutput": true,
+       "outputKey": "Rated 1 to 3"
+      },
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": true,
+         "leftValue": "",
+         "typeValidation": "loose",
+         "version": 2
+        },
+        "combinator": "and",
+        "conditions": [
+         {
+          "id": "c0",
+          "leftValue": "={{ $json.outcome }}",
+          "rightValue": "person",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          }
+         }
+        ]
+       },
+       "renameOutput": true,
+       "outputKey": "Wants a person"
+      }
+     ]
+    },
+    "options": {
+     "fallbackOutput": "extra",
+     "renameFallbackOutput": "Anything else"
+    }
+   }
+  },
+  {
+   "id": "tamarind-4",
+   "name": "Send the booking",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    800,
+    120
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "http://server:4500/internal/deliver",
+    "options": {
+     "timeout": 15000
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-internal-key",
+       "value": "={{ $env.INTERNAL_KEY }}"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { messageId: $json.messageId, text: $json.text } }}"
+   }
+  },
+  {
+   "id": "tamarind-5",
+   "name": "Say see you soon",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    800,
+    250
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "http://server:4500/internal/deliver",
+    "options": {
+     "timeout": 15000
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-internal-key",
+       "value": "={{ $env.INTERNAL_KEY }}"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { messageId: $json.messageId, text: $json.text } }}"
+   }
+  },
+  {
+   "id": "tamarind-6",
+   "name": "Say how long the table is held",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    800,
+    380
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "http://server:4500/internal/deliver",
+    "options": {
+     "timeout": 15000
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-internal-key",
+       "value": "={{ $env.INTERNAL_KEY }}"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { messageId: $json.messageId, text: $json.text } }}"
+   }
+  },
+  {
+   "id": "tamarind-7",
+   "name": "Confirm the cancellation",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    800,
+    510
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "http://server:4500/internal/deliver",
+    "options": {
+     "timeout": 15000
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-internal-key",
+       "value": "={{ $env.INTERNAL_KEY }}"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { messageId: $json.messageId, text: $json.text, who: 'sender' } }}"
+   }
+  },
+  {
+   "id": "tamarind-8",
+   "name": "Offer the table to the waiting list",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1060,
+    510
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "http://server:4500/internal/deliver",
+    "options": {
+     "timeout": 15000
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-internal-key",
+       "value": "={{ $env.INTERNAL_KEY }}"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { messageId: $json.messageId, text: $json.text, who: 'others' } }}"
+   }
+  },
+  {
+   "id": "tamarind-9",
+   "name": "Send the new booking",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    800,
+    640
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "http://server:4500/internal/deliver",
+    "options": {
+     "timeout": 15000
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-internal-key",
+       "value": "={{ $env.INTERNAL_KEY }}"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { messageId: $json.messageId, text: $json.text } }}"
+   }
+  },
+  {
+   "id": "tamarind-10",
+   "name": "Say thank you",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    800,
+    770
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "http://server:4500/internal/deliver",
+    "options": {
+     "timeout": 15000
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-internal-key",
+       "value": "={{ $env.INTERNAL_KEY }}"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { messageId: $json.messageId, text: $json.text } }}"
+   }
+  },
+  {
+   "id": "tamarind-11",
+   "name": "Ask what went wrong",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    800,
+    900
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "http://server:4500/internal/deliver",
+    "options": {
+     "timeout": 15000
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-internal-key",
+       "value": "={{ $env.INTERNAL_KEY }}"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { messageId: $json.messageId, text: $json.text } }}"
+   }
+  },
+  {
+   "id": "tamarind-12",
+   "name": "Say a person will reply",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    800,
+    1030
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "http://server:4500/internal/deliver",
+    "options": {
+     "timeout": 15000
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-internal-key",
+       "value": "={{ $env.INTERNAL_KEY }}"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { messageId: $json.messageId, text: $json.text } }}"
+   }
+  },
+  {
+   "id": "tamarind-13",
+   "name": "Send the next question",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    800,
+    1160
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "http://server:4500/internal/deliver",
+    "options": {
+     "timeout": 15000
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-internal-key",
+       "value": "={{ $env.INTERNAL_KEY }}"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { messageId: $json.messageId, text: $json.text } }}"
+   }
+  },
+  {
+   "id": "tamarind-note-14",
+   "name": "Note 14",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    -60,
+    1340
+   ],
+   "parameters": {
+    "content": "## 2. Something is due\nThe server says when. Each kind of message has its own path.",
+    "color": 5,
+    "width": 1500,
+    "height": 510
+   }
+  },
+  {
+   "id": "tamarind-15",
+   "name": "It is time",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    1590
+   ],
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "tamarind-due",
+    "responseMode": "responseNode",
+    "options": {}
+   },
+   "webhookId": "admeet-tamarind-due"
+  },
+  {
+   "id": "tamarind-16",
+   "name": "What is due?",
+   "type": "n8n-nodes-base.switch",
+   "typeVersion": 3.2,
+   "position": [
+    440,
+    1590
+   ],
+   "parameters": {
+    "rules": {
+     "values": [
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": true,
+         "leftValue": "",
+         "typeValidation": "loose",
+         "version": 2
+        },
+        "combinator": "and",
+        "conditions": [
+         {
+          "id": "c0",
+          "leftValue": "={{ $json.body.kind }}",
+          "rightValue": "reminder",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          }
+         }
+        ]
+       },
+       "renameOutput": true,
+       "outputKey": "Reminder"
+      },
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": true,
+         "leftValue": "",
+         "typeValidation": "loose",
+         "version": 2
+        },
+        "combinator": "and",
+        "conditions": [
+         {
+          "id": "c0",
+          "leftValue": "={{ $json.body.kind }}",
+          "rightValue": "offer_expiry",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          }
+         }
+        ]
+       },
+       "renameOutput": true,
+       "outputKey": "Offer not answered"
+      },
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": true,
+         "leftValue": "",
+         "typeValidation": "loose",
+         "version": 2
+        },
+        "combinator": "and",
+        "conditions": [
+         {
+          "id": "c0",
+          "leftValue": "={{ $json.body.kind }}",
+          "rightValue": "feedback",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          }
+         }
+        ]
+       },
+       "renameOutput": true,
+       "outputKey": "After the meal"
+      }
+     ]
+    },
+    "options": {
+     "fallbackOutput": "extra",
+     "renameFallbackOutput": "Other"
+    }
+   }
+  },
+  {
+   "id": "tamarind-17",
+   "name": "Ask: coming, late or cancel?",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    800,
+    1460
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "http://server:4500/internal/jobs/run",
+    "options": {
+     "timeout": 15000
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-internal-key",
+       "value": "={{ $env.INTERNAL_KEY }}"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { biz: 'tamarind', kind: 'reminder' } }}"
+   }
+  },
+  {
+   "id": "tamarind-18",
+   "name": "Offer it to the next group",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    800,
+    1590
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "http://server:4500/internal/jobs/run",
+    "options": {
+     "timeout": 15000
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-internal-key",
+       "value": "={{ $env.INTERNAL_KEY }}"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { biz: 'tamarind', kind: 'offer_expiry' } }}"
+   }
+  },
+  {
+   "id": "tamarind-19",
+   "name": "Ask for a rating",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    800,
+    1720
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "http://server:4500/internal/jobs/run",
+    "options": {
+     "timeout": 15000
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-internal-key",
+       "value": "={{ $env.INTERNAL_KEY }}"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { biz: 'tamarind', kind: 'feedback' } }}"
+   }
+  },
+  {
+   "id": "tamarind-note-20",
+   "name": "Note 20",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    -60,
+    1900
+   ],
+   "parameters": {
+    "content": "## 3. Staff press a button\nWhat the staff page sends to customers.",
+    "color": 6,
+    "width": 1500,
+    "height": 900
+   }
+  },
+  {
+   "id": "tamarind-21",
+   "name": "Staff press a button",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    2345
+   ],
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "tamarind-staff",
+    "responseMode": "responseNode",
+    "options": {}
+   },
+   "webhookId": "admeet-tamarind-staff"
+  },
+  {
+   "id": "tamarind-22",
+   "name": "Which button?",
+   "type": "n8n-nodes-base.switch",
+   "typeVersion": 3.2,
+   "position": [
+    440,
+    2345
+   ],
+   "parameters": {
+    "rules": {
+     "values": [
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": true,
+         "leftValue": "",
+         "typeValidation": "loose",
+         "version": 2
+        },
+        "combinator": "and",
+        "conditions": [
+         {
+          "id": "c0",
+          "leftValue": "={{ $json.body.action }}",
+          "rightValue": "ordered",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          }
+         }
+        ]
+       },
+       "renameOutput": true,
+       "outputKey": "Order from the menu page"
+      },
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": true,
+         "leftValue": "",
+         "typeValidation": "loose",
+         "version": 2
+        },
+        "combinator": "and",
+        "conditions": [
+         {
+          "id": "c0",
+          "leftValue": "={{ $json.body.action }}",
+          "rightValue": "accept",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          }
+         }
+        ]
+       },
+       "renameOutput": true,
+       "outputKey": "Accepted"
+      },
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": true,
+         "leftValue": "",
+         "typeValidation": "loose",
+         "version": 2
+        },
+        "combinator": "and",
+        "conditions": [
+         {
+          "id": "c0",
+          "leftValue": "={{ $json.body.action }}",
+          "rightValue": "decline",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          }
+         }
+        ]
+       },
+       "renameOutput": true,
+       "outputKey": "Declined"
+      },
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": true,
+         "leftValue": "",
+         "typeValidation": "loose",
+         "version": 2
+        },
+        "combinator": "and",
+        "conditions": [
+         {
+          "id": "c0",
+          "leftValue": "={{ $json.body.action }}",
+          "rightValue": "ready",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          }
+         }
+        ]
+       },
+       "renameOutput": true,
+       "outputKey": "Ready"
+      },
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": true,
+         "leftValue": "",
+         "typeValidation": "loose",
+         "version": 2
+        },
+        "combinator": "and",
+        "conditions": [
+         {
+          "id": "c0",
+          "leftValue": "={{ $json.body.action }}",
+          "rightValue": "out",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          }
+         }
+        ]
+       },
+       "renameOutput": true,
+       "outputKey": "Out for delivery"
+      },
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": true,
+         "leftValue": "",
+         "typeValidation": "loose",
+         "version": 2
+        },
+        "combinator": "and",
+        "conditions": [
+         {
+          "id": "c0",
+          "leftValue": "={{ $json.body.action }}",
+          "rightValue": "done",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          }
+         }
+        ]
+       },
+       "renameOutput": true,
+       "outputKey": "Complete"
+      }
+     ]
+    },
+    "options": {
+     "fallbackOutput": "extra",
+     "renameFallbackOutput": "Other"
+    }
+   }
+  },
+  {
+   "id": "tamarind-23",
+   "name": "Say we have the order",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    800,
+    2020
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "http://server:4500/internal/deliver",
+    "options": {
+     "timeout": 15000
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-internal-key",
+       "value": "={{ $env.INTERNAL_KEY }}"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { ids: $('Staff press a button').item.json.body.ids } }}"
+   }
+  },
+  {
+   "id": "tamarind-24",
+   "name": "Send the final total",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    800,
+    2150
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "http://server:4500/internal/deliver",
+    "options": {
+     "timeout": 15000
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-internal-key",
+       "value": "={{ $env.INTERNAL_KEY }}"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { ids: $('Staff press a button').item.json.body.ids } }}"
+   }
+  },
+  {
+   "id": "tamarind-25",
+   "name": "Say we cannot take it",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    800,
+    2280
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "http://server:4500/internal/deliver",
+    "options": {
+     "timeout": 15000
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-internal-key",
+       "value": "={{ $env.INTERNAL_KEY }}"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { ids: $('Staff press a button').item.json.body.ids } }}"
+   }
+  },
+  {
+   "id": "tamarind-26",
+   "name": "Say it is ready",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    800,
+    2410
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "http://server:4500/internal/deliver",
+    "options": {
+     "timeout": 15000
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-internal-key",
+       "value": "={{ $env.INTERNAL_KEY }}"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { ids: $('Staff press a button').item.json.body.ids } }}"
+   }
+  },
+  {
+   "id": "tamarind-27",
+   "name": "Say it is on its way",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    800,
+    2540
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "http://server:4500/internal/deliver",
+    "options": {
+     "timeout": 15000
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-internal-key",
+       "value": "={{ $env.INTERNAL_KEY }}"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { ids: $('Staff press a button').item.json.body.ids } }}"
+   }
+  },
+  {
+   "id": "tamarind-28",
+   "name": "Say enjoy your meal",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    800,
+    2670
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "http://server:4500/internal/deliver",
+    "options": {
+     "timeout": 15000
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-internal-key",
+       "value": "={{ $env.INTERNAL_KEY }}"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { ids: $('Staff press a button').item.json.body.ids } }}"
+   }
+  },
+  {
+   "id": "tamarind-note-29",
+   "name": "Note 29",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    -60,
+    2850
+   ],
+   "parameters": {
+    "content": "## 4. Tell the owner\nNew alerts as they happen, and a summary every morning. Goes to Telegram once a bot is set up in .env.",
+    "color": 3,
+    "width": 1500,
+    "height": 380
+   }
+  },
+  {
+   "id": "tamarind-30",
+   "name": "Something needs the owner",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    1060,
+    2970
+   ],
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "tamarind-alert",
+    "responseMode": "onReceived",
+    "options": {}
+   },
+   "webhookId": "admeet-tamarind-alert"
+  },
+  {
+   "id": "tamarind-31",
+   "name": "Every day at 9 AM",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    800,
+    3100
+   ],
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "field": "cronExpression",
+       "expression": "0 9 * * *"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "tamarind-32",
+   "name": "Write today's summary",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1060,
+    3100
+   ],
+   "parameters": {
+    "method": "GET",
+    "url": "http://server:4500/internal/summary/tamarind",
+    "options": {
+     "timeout": 15000
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-internal-key",
+       "value": "={{ $env.INTERNAL_KEY }}"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "tamarind-note-33",
+   "name": "Note 33",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    1500,
+    1420
+   ],
+   "parameters": {
+    "content": "## All paths meet here\nThe server hears the work is done. If the owner should know, it goes to Telegram.",
+    "color": 7,
+    "width": 860,
+    "height": 270
+   }
+  },
+  {
+   "id": "tamarind-34",
+   "name": "Tell the server it is done",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    1580,
+    1540
+   ],
+   "parameters": {
+    "respondWith": "firstIncomingItem",
+    "options": {}
+   }
+  },
+  {
+   "id": "tamarind-35",
+   "name": "Should the owner know?",
+   "type": "n8n-nodes-base.filter",
+   "typeVersion": 2.2,
+   "position": [
+    1840,
+    1540
+   ],
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose",
+      "version": 2
+     },
+     "combinator": "and",
+     "conditions": [
+      {
+       "id": "c0",
+       "leftValue": "={{ $json.text || ($json.body && $json.body.text) || '' }}",
+       "rightValue": "",
+       "operator": {
+        "type": "string",
+        "operation": "notEmpty",
+        "singleValue": true
+       }
+      },
+      {
+       "id": "c1",
+       "leftValue": "={{ $env.TELEGRAM_BOT_TOKEN }}",
+       "rightValue": "",
+       "operator": {
+        "type": "string",
+        "operation": "notEmpty",
+        "singleValue": true
+       }
+      }
+     ]
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "tamarind-36",
+   "name": "Send to Telegram",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    2100,
+    1540
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "=https://api.telegram.org/bot{{ $env.TELEGRAM_BOT_TOKEN }}/sendMessage",
+    "options": {
+     "timeout": 15000
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { chat_id: $env.TELEGRAM_CHAT_ID, text: $json.text || ($json.body && $json.body.text) || '' } }}"
+   }
+  }
+ ],
+ "connections": {
+  "Message arrives": {
+   "main": [
+    [
+     {
+      "node": "Work out the reply",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Work out the reply": {
+   "main": [
+    [
+     {
+      "node": "What happened?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "What happened?": {
+   "main": [
+    [
+     {
+      "node": "Send the booking",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Say see you soon",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Say how long the table is held",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Confirm the cancellation",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Send the new booking",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Say thank you",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Ask what went wrong",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Say a person will reply",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Send the next question",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Confirm the cancellation": {
+   "main": [
+    [
+     {
+      "node": "Offer the table to the waiting list",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "It is time": {
+   "main": [
+    [
+     {
+      "node": "What is due?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "What is due?": {
+   "main": [
+    [
+     {
+      "node": "Ask: coming, late or cancel?",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Offer it to the next group",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Ask for a rating",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Staff press a button": {
+   "main": [
+    [
+     {
+      "node": "Which button?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Which button?": {
+   "main": [
+    [
+     {
+      "node": "Say we have the order",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Send the final total",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Say we cannot take it",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Say it is ready",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Say it is on its way",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Say enjoy your meal",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Every day at 9 AM": {
+   "main": [
+    [
+     {
+      "node": "Write today's summary",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Send the booking": {
+   "main": [
+    [
+     {
+      "node": "Tell the server it is done",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Say see you soon": {
+   "main": [
+    [
+     {
+      "node": "Tell the server it is done",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Say how long the table is held": {
+   "main": [
+    [
+     {
+      "node": "Tell the server it is done",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Offer the table to the waiting list": {
+   "main": [
+    [
+     {
+      "node": "Tell the server it is done",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Send the new booking": {
+   "main": [
+    [
+     {
+      "node": "Tell the server it is done",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Say thank you": {
+   "main": [
+    [
+     {
+      "node": "Tell the server it is done",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Ask what went wrong": {
+   "main": [
+    [
+     {
+      "node": "Tell the server it is done",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Say a person will reply": {
+   "main": [
+    [
+     {
+      "node": "Tell the server it is done",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Send the next question": {
+   "main": [
+    [
+     {
+      "node": "Tell the server it is done",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Ask: coming, late or cancel?": {
+   "main": [
+    [
+     {
+      "node": "Tell the server it is done",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Offer it to the next group": {
+   "main": [
+    [
+     {
+      "node": "Tell the server it is done",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Ask for a rating": {
+   "main": [
+    [
+     {
+      "node": "Tell the server it is done",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Say we have the order": {
+   "main": [
+    [
+     {
+      "node": "Tell the server it is done",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Send the final total": {
+   "main": [
+    [
+     {
+      "node": "Tell the server it is done",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Say we cannot take it": {
+   "main": [
+    [
+     {
+      "node": "Tell the server it is done",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Say it is ready": {
+   "main": [
+    [
+     {
+      "node": "Tell the server it is done",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Say it is on its way": {
+   "main": [
+    [
+     {
+      "node": "Tell the server it is done",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Say enjoy your meal": {
+   "main": [
+    [
+     {
+      "node": "Tell the server it is done",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Tell the server it is done": {
+   "main": [
+    [
+     {
+      "node": "Should the owner know?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Something needs the owner": {
+   "main": [
+    [
+     {
+      "node": "Should the owner know?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Write today's summary": {
+   "main": [
+    [
+     {
+      "node": "Should the owner know?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Should the owner know?": {
+   "main": [
+    [
+     {
+      "node": "Send to Telegram",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1",
+  "timezone": "Asia/Kolkata"
+ }
+}
