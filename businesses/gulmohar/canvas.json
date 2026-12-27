@@ -1,0 +1,76 @@
+{
+ "title": "dentist",
+ "about": "The server knows the visit times and the rules. This canvas shows what happens next.",
+ "message": [
+  {
+   "when": "booked",
+   "label": "Booked",
+   "send": "Send the booking"
+  },
+  {
+   "when": "confirmed",
+   "label": "Confirmed",
+   "send": "Thank the patient"
+  },
+  {
+   "when": "cancelled",
+   "label": "Cancelled",
+   "send": "Confirm the cancellation",
+   "thenOthers": "Offer the time to the waiting list"
+  },
+  {
+   "when": "refilled",
+   "label": "Took a free time",
+   "send": "Send the new booking"
+  },
+  {
+   "when": "feedback",
+   "label": "Happy",
+   "send": "Say thank you"
+  },
+  {
+   "when": "unhappy",
+   "label": "Unhappy",
+   "send": "Say sorry"
+  },
+  {
+   "when": "person",
+   "label": "Wants a person",
+   "send": "Say a person will reply"
+  }
+ ],
+ "due": [
+  {
+   "when": "reminder",
+   "label": "Reminder",
+   "send": "Remind about the visit"
+  },
+  {
+   "when": "offer_expiry",
+   "label": "Offer not answered",
+   "send": "Offer it to the next person"
+  },
+  {
+   "when": "feedback",
+   "label": "Feedback",
+   "send": "Ask how the visit went"
+  },
+  {
+   "when": "recall",
+   "label": "Check-up time",
+   "send": "Invite for a check-up"
+  }
+ ],
+ "staff": [
+  {
+   "when": "visit",
+   "label": "Visit done",
+   "send": "Send after-care advice"
+  },
+  {
+   "when": "recall",
+   "label": "Invite back",
+   "send": "Send the check-up invite"
+  }
+ ]
+}
