@@ -1,0 +1,958 @@
+{
+ "id": "champa",
+ "name": "Champa Medicals: medical store",
+ "active": false,
+ "nodes": [
+  {
+   "id": "champa-note-0",
+   "name": "Note 0",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    -60,
+    0
+   ],
+   "parameters": {
+    "content": "## 1. A customer sends a message\nNo medicine name is ever sent. This canvas shows what happens next.",
+    "color": 4,
+    "width": 1500,
+    "height": 380
+   }
+  },
+  {
+   "id": "champa-1",
+   "name": "Message arrives",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    185
+   ],
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "champa-message",
+    "responseMode": "responseNode",
+    "options": {}
+   },
+   "webhookId": "admeet-champa-message"
+  },
+  {
+   "id": "champa-2",
+   "name": "Work out the reply",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    220,
+    185
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "http://server:4500/internal/handle",
+    "options": {
+     "timeout": 15000
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-internal-key",
+       "value": "={{ $env.INTERNAL_KEY }}"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { messageId: $json.body.messageId } }}"
+   }
+  },
+  {
+   "id": "champa-3",
+   "name": "What happened?",
+   "type": "n8n-nodes-base.switch",
+   "typeVersion": 3.2,
+   "position": [
+    440,
+    185
+   ],
+   "parameters": {
+    "rules": {
+     "values": [
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": true,
+         "leftValue": "",
+         "typeValidation": "loose",
+         "version": 2
+        },
+        "combinator": "and",
+        "conditions": [
+         {
+          "id": "c0",
+          "leftValue": "={{ $json.outcome }}",
+          "rightValue": "person",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          }
+         }
+        ]
+       },
+       "renameOutput": true,
+       "outputKey": "Wants a person"
+      }
+     ]
+    },
+    "options": {
+     "fallbackOutput": "extra",
+     "renameFallbackOutput": "Anything else"
+    }
+   }
+  },
+  {
+   "id": "champa-4",
+   "name": "Say a person will reply",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    800,
+    120
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "http://server:4500/internal/deliver",
+    "options": {
+     "timeout": 15000
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-internal-key",
+       "value": "={{ $env.INTERNAL_KEY }}"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { messageId: $json.messageId, text: $json.text } }}"
+   }
+  },
+  {
+   "id": "champa-5",
+   "name": "Send the next question",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    800,
+    250
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "http://server:4500/internal/deliver",
+    "options": {
+     "timeout": 15000
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-internal-key",
+       "value": "={{ $env.INTERNAL_KEY }}"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { messageId: $json.messageId, text: $json.text } }}"
+   }
+  },
+  {
+   "id": "champa-note-6",
+   "name": "Note 6",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    -60,
+    430
+   ],
+   "parameters": {
+    "content": "## 2. Something is due\nThe server says when. Each kind of message has its own path.",
+    "color": 5,
+    "width": 1500,
+    "height": 250
+   }
+  },
+  {
+   "id": "champa-7",
+   "name": "It is time",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    550
+   ],
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "champa-due",
+    "responseMode": "responseNode",
+    "options": {}
+   },
+   "webhookId": "admeet-champa-due"
+  },
+  {
+   "id": "champa-8",
+   "name": "What is due?",
+   "type": "n8n-nodes-base.switch",
+   "typeVersion": 3.2,
+   "position": [
+    440,
+    550
+   ],
+   "parameters": {
+    "rules": {
+     "values": [
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": true,
+         "leftValue": "",
+         "typeValidation": "loose",
+         "version": 2
+        },
+        "combinator": "and",
+        "conditions": [
+         {
+          "id": "c0",
+          "leftValue": "={{ $json.body.kind }}",
+          "rightValue": "again",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          }
+         }
+        ]
+       },
+       "renameOutput": true,
+       "outputKey": "Monthly visit"
+      }
+     ]
+    },
+    "options": {
+     "fallbackOutput": "extra",
+     "renameFallbackOutput": "Other"
+    }
+   }
+  },
+  {
+   "id": "champa-9",
+   "name": "Remind about the monthly visit",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    800,
+    550
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "http://server:4500/internal/jobs/run",
+    "options": {
+     "timeout": 15000
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-internal-key",
+       "value": "={{ $env.INTERNAL_KEY }}"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { biz: 'champa', kind: 'again' } }}"
+   }
+  },
+  {
+   "id": "champa-note-10",
+   "name": "Note 10",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    -60,
+    730
+   ],
+   "parameters": {
+    "content": "## 3. Staff press a button\nWhat the staff page sends to customers.",
+    "color": 6,
+    "width": 1500,
+    "height": 640
+   }
+  },
+  {
+   "id": "champa-11",
+   "name": "Staff press a button",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    1045
+   ],
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "champa-staff",
+    "responseMode": "responseNode",
+    "options": {}
+   },
+   "webhookId": "admeet-champa-staff"
+  },
+  {
+   "id": "champa-12",
+   "name": "Which button?",
+   "type": "n8n-nodes-base.switch",
+   "typeVersion": 3.2,
+   "position": [
+    440,
+    1045
+   ],
+   "parameters": {
+    "rules": {
+     "values": [
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": true,
+         "leftValue": "",
+         "typeValidation": "loose",
+         "version": 2
+        },
+        "combinator": "and",
+        "conditions": [
+         {
+          "id": "c0",
+          "leftValue": "={{ $json.body.action }}",
+          "rightValue": "create",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          }
+         }
+        ]
+       },
+       "renameOutput": true,
+       "outputKey": "New order"
+      },
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": true,
+         "leftValue": "",
+         "typeValidation": "loose",
+         "version": 2
+        },
+        "combinator": "and",
+        "conditions": [
+         {
+          "id": "c0",
+          "leftValue": "={{ $json.body.action }}",
+          "rightValue": "ready",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          }
+         }
+        ]
+       },
+       "renameOutput": true,
+       "outputKey": "Ready"
+      },
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": true,
+         "leftValue": "",
+         "typeValidation": "loose",
+         "version": 2
+        },
+        "combinator": "and",
+        "conditions": [
+         {
+          "id": "c0",
+          "leftValue": "={{ $json.body.action }}",
+          "rightValue": "out",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          }
+         }
+        ]
+       },
+       "renameOutput": true,
+       "outputKey": "Out for delivery"
+      },
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": true,
+         "leftValue": "",
+         "typeValidation": "loose",
+         "version": 2
+        },
+        "combinator": "and",
+        "conditions": [
+         {
+          "id": "c0",
+          "leftValue": "={{ $json.body.action }}",
+          "rightValue": "done",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          }
+         }
+        ]
+       },
+       "renameOutput": true,
+       "outputKey": "Complete"
+      }
+     ]
+    },
+    "options": {
+     "fallbackOutput": "extra",
+     "renameFallbackOutput": "Other"
+    }
+   }
+  },
+  {
+   "id": "champa-13",
+   "name": "Say we are packing",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    800,
+    850
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "http://server:4500/internal/deliver",
+    "options": {
+     "timeout": 15000
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-internal-key",
+       "value": "={{ $env.INTERNAL_KEY }}"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { ids: $('Staff press a button').item.json.body.ids } }}"
+   }
+  },
+  {
+   "id": "champa-14",
+   "name": "Say it is ready",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    800,
+    980
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "http://server:4500/internal/deliver",
+    "options": {
+     "timeout": 15000
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-internal-key",
+       "value": "={{ $env.INTERNAL_KEY }}"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { ids: $('Staff press a button').item.json.body.ids } }}"
+   }
+  },
+  {
+   "id": "champa-15",
+   "name": "Say it is on its way",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    800,
+    1110
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "http://server:4500/internal/deliver",
+    "options": {
+     "timeout": 15000
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-internal-key",
+       "value": "={{ $env.INTERNAL_KEY }}"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { ids: $('Staff press a button').item.json.body.ids } }}"
+   }
+  },
+  {
+   "id": "champa-16",
+   "name": "Say thank you",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    800,
+    1240
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "http://server:4500/internal/deliver",
+    "options": {
+     "timeout": 15000
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-internal-key",
+       "value": "={{ $env.INTERNAL_KEY }}"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { ids: $('Staff press a button').item.json.body.ids } }}"
+   }
+  },
+  {
+   "id": "champa-note-17",
+   "name": "Note 17",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    -60,
+    1420
+   ],
+   "parameters": {
+    "content": "## 4. Tell the owner\nNew alerts as they happen, and a summary every morning. Goes to Telegram once a bot is set up in .env.",
+    "color": 3,
+    "width": 1500,
+    "height": 380
+   }
+  },
+  {
+   "id": "champa-18",
+   "name": "Something needs the owner",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    1060,
+    1540
+   ],
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "champa-alert",
+    "responseMode": "onReceived",
+    "options": {}
+   },
+   "webhookId": "admeet-champa-alert"
+  },
+  {
+   "id": "champa-19",
+   "name": "Every day at 9 AM",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    800,
+    1670
+   ],
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "field": "cronExpression",
+       "expression": "0 9 * * *"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "champa-20",
+   "name": "Write today's summary",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1060,
+    1670
+   ],
+   "parameters": {
+    "method": "GET",
+    "url": "http://server:4500/internal/summary/champa",
+    "options": {
+     "timeout": 15000
+    },
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "x-internal-key",
+       "value": "={{ $env.INTERNAL_KEY }}"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "champa-note-21",
+   "name": "Note 21",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    1500,
+    705
+   ],
+   "parameters": {
+    "content": "## All paths meet here\nThe server hears the work is done. If the owner should know, it goes to Telegram.",
+    "color": 7,
+    "width": 860,
+    "height": 270
+   }
+  },
+  {
+   "id": "champa-22",
+   "name": "Tell the server it is done",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    1580,
+    825
+   ],
+   "parameters": {
+    "respondWith": "firstIncomingItem",
+    "options": {}
+   }
+  },
+  {
+   "id": "champa-23",
+   "name": "Should the owner know?",
+   "type": "n8n-nodes-base.filter",
+   "typeVersion": 2.2,
+   "position": [
+    1840,
+    825
+   ],
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose",
+      "version": 2
+     },
+     "combinator": "and",
+     "conditions": [
+      {
+       "id": "c0",
+       "leftValue": "={{ $json.text || ($json.body && $json.body.text) || '' }}",
+       "rightValue": "",
+       "operator": {
+        "type": "string",
+        "operation": "notEmpty",
+        "singleValue": true
+       }
+      },
+      {
+       "id": "c1",
+       "leftValue": "={{ $env.TELEGRAM_BOT_TOKEN }}",
+       "rightValue": "",
+       "operator": {
+        "type": "string",
+        "operation": "notEmpty",
+        "singleValue": true
+       }
+      }
+     ]
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "champa-24",
+   "name": "Send to Telegram",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    2100,
+    825
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "=https://api.telegram.org/bot{{ $env.TELEGRAM_BOT_TOKEN }}/sendMessage",
+    "options": {
+     "timeout": 15000
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ { chat_id: $env.TELEGRAM_CHAT_ID, text: $json.text || ($json.body && $json.body.text) || '' } }}"
+   }
+  }
+ ],
+ "connections": {
+  "Message arrives": {
+   "main": [
+    [
+     {
+      "node": "Work out the reply",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Work out the reply": {
+   "main": [
+    [
+     {
+      "node": "What happened?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "What happened?": {
+   "main": [
+    [
+     {
+      "node": "Say a person will reply",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Send the next question",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "It is time": {
+   "main": [
+    [
+     {
+      "node": "What is due?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "What is due?": {
+   "main": [
+    [
+     {
+      "node": "Remind about the monthly visit",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Staff press a button": {
+   "main": [
+    [
+     {
+      "node": "Which button?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Which button?": {
+   "main": [
+    [
+     {
+      "node": "Say we are packing",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Say it is ready",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Say it is on its way",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Say thank you",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Every day at 9 AM": {
+   "main": [
+    [
+     {
+      "node": "Write today's summary",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Say a person will reply": {
+   "main": [
+    [
+     {
+      "node": "Tell the server it is done",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Send the next question": {
+   "main": [
+    [
+     {
+      "node": "Tell the server it is done",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Remind about the monthly visit": {
+   "main": [
+    [
+     {
+      "node": "Tell the server it is done",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Say we are packing": {
+   "main": [
+    [
+     {
+      "node": "Tell the server it is done",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Say it is ready": {
+   "main": [
+    [
+     {
+      "node": "Tell the server it is done",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Say it is on its way": {
+   "main": [
+    [
+     {
+      "node": "Tell the server it is done",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Say thank you": {
+   "main": [
+    [
+     {
+      "node": "Tell the server it is done",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Tell the server it is done": {
+   "main": [
+    [
+     {
+      "node": "Should the owner know?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Something needs the owner": {
+   "main": [
+    [
+     {
+      "node": "Should the owner know?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Write today's summary": {
+   "main": [
+    [
+     {
+      "node": "Should the owner know?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Should the owner know?": {
+   "main": [
+    [
+     {
+      "node": "Send to Telegram",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1",
+  "timezone": "Asia/Kolkata"
+ }
+}
