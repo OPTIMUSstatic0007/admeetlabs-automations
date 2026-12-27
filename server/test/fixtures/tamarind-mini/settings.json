@@ -1,0 +1,91 @@
+{
+ "name": "Tamarind Table (demo)",
+ "kind": "restaurant",
+ "demo": true,
+ "tz": "Asia/Kolkata",
+ "slotMinutes": 60,
+ "hours": {
+  "mon": [
+   [
+    "19:00",
+    "23:00"
+   ]
+  ],
+  "tue": [
+   [
+    "19:00",
+    "23:00"
+   ]
+  ],
+  "wed": [
+   [
+    "19:00",
+    "23:00"
+   ]
+  ],
+  "thu": [
+   [
+    "19:00",
+    "23:00"
+   ]
+  ],
+  "fri": [
+   [
+    "19:00",
+    "23:00"
+   ]
+  ],
+  "sat": [
+   [
+    "19:00",
+    "23:00"
+   ]
+  ],
+  "sun": [
+   [
+    "19:00",
+    "23:00"
+   ]
+  ]
+ },
+ "steps": [
+  {
+   "id": "guests",
+   "type": "choice",
+   "options": [
+    "2",
+    "4",
+    "6"
+   ]
+  },
+  {
+   "id": "day",
+   "type": "day"
+  },
+  {
+   "id": "slot",
+   "type": "slot"
+  },
+  {
+   "id": "name",
+   "type": "name"
+  }
+ ],
+ "timing": {
+  "reminderBeforeHours": 24,
+  "offerMinutes": 15,
+  "feedbackAfterMinutes": 120,
+  "recallDays": 180
+ },
+ "demoTiming": {
+  "reminderAfterSeconds": 60,
+  "offerSeconds": 60,
+  "feedbackAfterSeconds": 30
+ },
+ "aftercare": [],
+ "reviewLink": "https://example.com/sample-review-page",
+ "rates": [],
+ "whatsapp": {
+  "templates": {}
+ }
+}
