@@ -1,0 +1,42 @@
+{
+ "orders": [
+  {
+   "address": "sample-1",
+   "name": "Suresh N.",
+   "mode": "pickup",
+   "status": "accepted"
+  },
+  {
+   "address": "sample-2",
+   "name": "Mary F.",
+   "mode": "delivery",
+   "status": "ready"
+  }
+ ],
+ "stock": [
+  {
+   "name": "Sample tablets A",
+   "left": 42,
+   "low": 10,
+   "expiresInDays": 21
+  },
+  {
+   "name": "Sample syrup B",
+   "left": 9,
+   "low": 5,
+   "expiresInDays": 45
+  },
+  {
+   "name": "Sample cream C",
+   "left": 3,
+   "low": 8,
+   "expiresInDays": 300
+  },
+  {
+   "name": "Sample tablets D",
+   "left": 120,
+   "low": 20,
+   "expiresInDays": 400
+  }
+ ]
+}

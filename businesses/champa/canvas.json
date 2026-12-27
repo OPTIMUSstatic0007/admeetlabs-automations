@@ -1,0 +1,40 @@
+{
+ "title": "medical store",
+ "about": "No medicine name is ever sent. This canvas shows what happens next.",
+ "message": [
+  {
+   "when": "person",
+   "label": "Wants a person",
+   "send": "Say a person will reply"
+  }
+ ],
+ "due": [
+  {
+   "when": "again",
+   "label": "Monthly visit",
+   "send": "Remind about the monthly visit"
+  }
+ ],
+ "staff": [
+  {
+   "when": "create",
+   "label": "New order",
+   "send": "Say we are packing"
+  },
+  {
+   "when": "ready",
+   "label": "Ready",
+   "send": "Say it is ready"
+  },
+  {
+   "when": "out",
+   "label": "Out for delivery",
+   "send": "Say it is on its way"
+  },
+  {
+   "when": "done",
+   "label": "Complete",
+   "send": "Say thank you"
+  }
+ ]
+}
