@@ -1,0 +1,51 @@
+{
+ "title": "clinic",
+ "about": "The server keeps the queue. This canvas shows what happens next.",
+ "message": [
+  {
+   "when": "booked",
+   "label": "Token taken",
+   "send": "Send the token number"
+  },
+  {
+   "when": "cancelled",
+   "label": "Left the queue",
+   "send": "Confirm they left",
+   "thenOthers": "Tell the people who moved up"
+  },
+  {
+   "when": "person",
+   "label": "Wants a person",
+   "send": "Say a person will reply"
+  }
+ ],
+ "due": [
+  {
+   "when": "followup",
+   "label": "Follow-up",
+   "send": "Ask them to come back"
+  }
+ ],
+ "staff": [
+  {
+   "when": "next",
+   "label": "Next patient",
+   "send": "Call the patient, tell those near the front"
+  },
+  {
+   "when": "skip",
+   "label": "Skipped",
+   "send": "Say they were called"
+  },
+  {
+   "when": "late",
+   "label": "Doctor is late",
+   "send": "Tell everyone waiting"
+  },
+  {
+   "when": "close",
+   "label": "Closed today",
+   "send": "Say the clinic is closed"
+  }
+ ]
+}
