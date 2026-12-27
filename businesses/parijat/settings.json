@@ -1,0 +1,98 @@
+{
+ "demo": true,
+ "tz": "Asia/Kolkata",
+ "name": "Parijat Clinic (demo)",
+ "about": "Clinic. Tokens and a live queue, so patients wait at home.", "kind": "clinic",
+ "parts": [
+  "queue"
+ ],
+ "chat": "queue",
+ "hours": {
+  "mon": [
+   [
+    "10:00",
+    "13:00"
+   ],
+   [
+    "18:00",
+    "21:00"
+   ]
+  ],
+  "tue": [
+   [
+    "10:00",
+    "13:00"
+   ],
+   [
+    "18:00",
+    "21:00"
+   ]
+  ],
+  "wed": [
+   [
+    "10:00",
+    "13:00"
+   ],
+   [
+    "18:00",
+    "21:00"
+   ]
+  ],
+  "thu": [
+   [
+    "10:00",
+    "13:00"
+   ],
+   [
+    "18:00",
+    "21:00"
+   ]
+  ],
+  "fri": [
+   [
+    "10:00",
+    "13:00"
+   ],
+   [
+    "18:00",
+    "21:00"
+   ]
+  ],
+  "sat": [
+   [
+    "10:00",
+    "13:00"
+   ],
+   [
+    "18:00",
+    "21:00"
+   ]
+  ],
+  "sun": []
+ },
+ "rates": [
+  {
+   "id": "consult",
+   "price": 400
+  },
+  {
+   "id": "follow",
+   "price": 200
+  },
+  {
+   "id": "dressing",
+   "price": 300
+  }
+ ],
+ "flower": "parijat",
+ "theme": {
+  "leaf": "#1F4A66",
+  "red": "#A8480F",
+  "flame": "#E07B1F",
+  "petal": "#E3EDF3",
+  "mist": "#EAF0F4"
+ },
+ "whatsapp": {
+  "templates": {}
+ }
+}
