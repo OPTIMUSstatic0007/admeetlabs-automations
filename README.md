@@ -8,7 +8,9 @@ WhatsApp-style automations for local businesses in Mumbai, built as demos you ca
 | [Clinic](businesses/parijat) | Gives tokens and tells patients when their turn is near | [picture](n8n/pictures/parijat.svg) |
 | [Medical store](businesses/champa) | Tells customers when an order is ready, without ever naming a medicine | [picture](n8n/pictures/champa.svg) |
 | [Shop](businesses/kairi) | Takes orders from a web page and offers the same again next month | [picture](n8n/pictures/kairi.svg) |
+| [Restaurant](businesses/tamarind) | Books tables by seats, takes direct food orders, asks for a rating | [picture](n8n/pictures/tamarind.svg) |
 
+![The restaurant canvas](n8n/pictures/tamarind.svg)
 
 ## Start it
 You need [Node.js](https://nodejs.org) 24, and Docker Desktop for the full version.
