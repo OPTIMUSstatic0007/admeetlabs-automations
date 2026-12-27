@@ -1,0 +1,13 @@
+{
+  "name": "Gulmohar Dental (demo)", "about": "Dentist. Fills a cancelled visit from the waiting list.", "kind": "dentist", "demo": true, "tz": "Asia/Kolkata", "slotMinutes": 30,
+  "hours": { "mon": [["10:00","13:00"],["17:00","20:00"]], "tue": [["10:00","13:00"],["17:00","20:00"]], "wed": [["10:00","13:00"],["17:00","20:00"]], "thu": [["10:00","13:00"],["17:00","20:00"]], "fri": [["10:00","13:00"],["17:00","20:00"]], "sat": [["10:00","13:00"],["17:00","20:00"]], "sun": [] },
+  "steps": [ { "id": "reason", "type": "choice", "options": ["checkup","cleaning","pain","other"], "personFirst": ["pain"] },
+    { "id": "day", "type": "day" }, { "id": "slot", "type": "slot" }, { "id": "name", "type": "name" }, { "id": "consent", "type": "consent" } ],
+  "timing": { "reminderBeforeHours": 24, "offerMinutes": 15, "feedbackAfterMinutes": 120, "recallDays": 180 },
+  "demoTiming": { "reminderAfterSeconds": 60, "offerSeconds": 60, "feedbackAfterSeconds": 30 },
+  "aftercare": ["filling","cleaning","general"],
+  "reviewLink": "https://example.com/sample-review-page",
+  "rates": [ { "id": "consult", "price": 500 }, { "id": "cleaning", "price": 1200 }, { "id": "filling", "price": 1500 }, { "id": "rootcanal", "price": 4500 } ],
+  "secondPhone": { "address": "next", "who": "Anita D., next on the waiting list", "hint": "When the patient cancels, Anita is offered the slot here." },
+  "whatsapp": { "templates": {} }
+}

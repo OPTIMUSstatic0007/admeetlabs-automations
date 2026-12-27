@@ -1,0 +1,6 @@
+{ "waitlist": [ { "address": "next", "name": "Anita D.", "lang": "en" }, { "address": "sample-vikram", "name": "Vikram P.", "lang": "hi" } ],
+  "bookings": [
+    { "address": "sample-1", "openDay": 0, "time": "10:00", "name": "Priya S.", "details": { "reason": "checkup" }, "status": "confirmed" },
+    { "address": "sample-2", "openDay": 0, "time": "10:30", "name": "Rahul M.", "details": { "reason": "cleaning" }, "status": "booked" },
+    { "address": "sample-3", "openDay": 0, "time": "12:00", "name": "Meera K.", "details": { "reason": "other" }, "status": "confirmed" },
+    { "address": "sample-4", "openDay": 0, "time": "17:30", "name": "Farhan A.", "details": { "reason": "checkup" }, "status": "booked" } ] }
